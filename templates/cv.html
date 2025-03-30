@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cv.name }} - CV</title>
+    <style>
+        /* Modern CV styles */
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .contact {
+            margin-bottom: 1rem;
+            color: #7f8c8d;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+
+        .summary {
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .project {
+            margin-bottom: 1.5rem;
+        }
+
+        .project-name {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .experience-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .job-title {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .company {
+            color: #3498db;
+        }
+
+        .period {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .achievements {
+            margin-top: 0.5rem;
+            padding-left: 1.2rem;
+        }
+
+        .education-item {
+            margin-bottom: 1rem;
+        }
+
+        .references {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .reference {
+            margin-bottom: 1rem;
+        }
+
+        .download-button {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+
+        .download-button:hover {
+            background-color: #2980b9;
+        }
+
+        @media print {
+            .download-button {
+                display: none;
+            }
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="name">{{ cv.name }}</div>
+        <div class="contact">
+            {{ cv.contact.phone }} · {{ cv.contact.email }} · {{ cv.contact.twitter }}<br>
+            <a href="{{ cv.contact.website }}">{{ cv.contact.website }}</a>
+        </div>
+        <div class="title">{{ cv.title }}</div>
+        <div class="summary">{{ cv.summary }}</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">NOTABLE PROJECTS</div>
+        {% for project in cv.projects %}
+        <div class="project">
+            <div class="project-name">{{ project.name }}:</div>
+            <div>{{ project.description }}</div>
+            {% if project.links %}
+            <div>
+                {% for type, url in project.links.items() %}
+                {{ type|title }}: <a href="{{ url }}">{{ url }}</a><br>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">PROFESSIONAL EXPERIENCE</div>
+        {% for exp in cv.experience %}
+        <div class="experience-item">
+            <div>
+                <span class="job-title">{{ exp.title }}</span>
+                <span class="company"> - {{ exp.company }}</span>
+            </div>
+            <div class="period">{{ exp.period }}</div>
+            {% if exp.description %}
+            <div>{{ exp.description }}</div>
+            {% endif %}
+            {% if exp.achievements %}
+            <ul class="achievements">
+                {% for achievement in exp.achievements %}
+                <li>{{ achievement }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">EDUCATION</div>
+        {% for edu in cv.education %}
+        <div class="education-item">
+            <div><strong>{{ edu.institution }}</strong></div>
+            <div>{{ edu.degree }}</div>
+            {% if edu.major %}
+            <div>{{ edu.major }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">REFERENCES</div>
+        <div class="references">
+            {% for ref in cv.references %}
+            <div class="reference">
+                <div><strong>{{ ref.name }}</strong></div>
+                <div>{{ ref.title }}</div>
+                <div>Telephone: {{ ref.phone }}</div>
+                <div>Email: {{ ref.email }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <a href="/download-pdf" class="download-button">Download PDF</a>
+</body>
+</html>
