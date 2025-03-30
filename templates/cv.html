@@ -11,7 +11,7 @@
 <body>
     <div class="header">
         {% if cv.profile_image %}
-        <img src="{{ cv.profile_image }}" alt="{{ cv.name }}" class="profile-image">
+        <img src="{{ url_for('static', filename='img/patrick.JPG') }}" alt="{{ cv.name }}" class="profile-image">
         {% endif %}
         <div class="name">{{ cv.name }}</div>
         <div class="contact">
@@ -21,26 +21,7 @@
         <div class="title">{{ cv.title }}</div>
         <div class="summary">{{ cv.summary }}</div>
     </div>
-
-    <div class="section">
-        <div class="section-title">
-            <i class="fas fa-laptop-code"></i> NOTABLE PROJECTS
-        </div>
-        {% for project in cv.projects %}
-        <div class="project">
-            <div class="project-name">{{ project.name }}:</div>
-            <div>{{ project.description }}</div>
-            {% if project.links %}
-            <div>
-                {% for type, url in project.links.items() %}
-                {{ type|title }}: <a href="{{ url }}">{{ url }}</a><br>
-                {% endfor %}
-            </div>
-            {% endif %}
-        </div>
-        {% endfor %}
-    </div>
-
+    
     <div class="section">
         <div class="section-title">
             <i class="fas fa-briefcase"></i> PROFESSIONAL EXPERIENCE
@@ -66,22 +47,7 @@
         {% endfor %}
     </div>
 
-    <div class="section">
-        <div class="section-title">
-            <i class="fas fa-graduation-cap"></i> EDUCATION
-        </div>
-        {% for edu in cv.education %}
-        <div class="education-item">
-            <div><strong>{{ edu.institution }}</strong></div>
-            <div>{{ edu.degree }}</div>
-            {% if edu.major %}
-            <div>{{ edu.major }}</div>
-            {% endif %}
-        </div>
-        {% endfor %}
-    </div>
-
-        {% if cv.skills %}
+    {% if cv.skills %}
     <div class="section">
         <div class="section-title">
             <i class="fas fa-tools"></i> {{ cv.skills.title }}
@@ -103,6 +69,40 @@
 
     <div class="section">
         <div class="section-title">
+            <i class="fas fa-laptop-code"></i> NOTABLE PROJECTS
+        </div>
+        {% for project in cv.projects %}
+        <div class="project">
+            <div class="project-name">{{ project.name }}:</div>
+            <div>{{ project.description }}</div>
+            {% if project.links %}
+            <div>
+                {% for type, url in project.links.items() %}
+                {{ type|title }}: <a href="{{ url }}">{{ url }}</a><br>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">
+            <i class="fas fa-graduation-cap"></i> EDUCATION
+        </div>
+        {% for edu in cv.education %}
+        <div class="education-item">
+            <div><strong>{{ edu.institution }}</strong></div>
+            <div>{{ edu.degree }}</div>
+            {% if edu.major %}
+            <div>{{ edu.major }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <div class="section-title">
             <i class="fas fa-user-tie"></i> REFERENCES
         </div>
         <div class="references">
@@ -116,7 +116,5 @@
             {% endfor %}
         </div>
     </div>
-
-
 </body>
 </html>
