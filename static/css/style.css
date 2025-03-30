@@ -1,0 +1,244 @@
+/* Modern CV styles */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --text-color: #333;
+    --light-text: #7f8c8d;
+    --background: #fff;
+    --section-spacing: 2rem;
+}
+
+body {
+    font-family: 'Helvetica', 'Arial', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: var(--background);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--section-spacing);
+    position: relative;
+}
+
+.profile-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: block;
+    object-fit: cover;
+    border: 3px solid var(--secondary-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.name {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.contact {
+    margin-bottom: 1rem;
+    color: var(--light-text);
+}
+
+.contact a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact a:hover {
+    color: var(--primary-color);
+}
+
+.title {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.summary {
+    margin-bottom: var(--section-spacing);
+    font-style: italic;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.section {
+    margin-bottom: var(--section-spacing);
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.section-title i {
+    color: var(--secondary-color);
+}
+
+.project {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: rgba(52, 152, 219, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.project:hover {
+    transform: translateX(5px);
+}
+
+.project-name {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.experience-item {
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 20px;
+}
+
+.experience-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+}
+
+.job-title {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.company {
+    color: var(--secondary-color);
+}
+
+.period {
+    color: var(--light-text);
+    font-style: italic;
+}
+
+.achievements {
+    margin-top: 0.5rem;
+    padding-left: 1.2rem;
+}
+
+.achievements li {
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.achievements li::before {
+    content: "→";
+    position: absolute;
+    left: -1.2rem;
+    color: var(--secondary-color);
+}
+
+.education-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-left: 3px solid var(--secondary-color);
+    background: rgba(52, 152, 219, 0.05);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.skill-category {
+    background: rgba(52, 152, 219, 0.05);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.skill-category h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.skill-list li {
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.skill-list li::before {
+    content: "•";
+    color: var(--secondary-color);
+}
+
+.references {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.reference {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: rgba(52, 152, 219, 0.05);
+}
+
+.download-button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--secondary-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 2rem;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.download-button:hover {
+    background-color: var(--primary-color);
+}
+
+@media print {
+    .download-button {
+        display: none;
+    }
+    body {
+        padding: 0;
+    }
+    .project, .education-item, .reference, .skill-category {
+        break-inside: avoid;
+    }
+}

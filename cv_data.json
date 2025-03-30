@@ -96,6 +96,43 @@
             "degree": "Grade 12 Certificate"
         }
     ],
+    "skills": {
+        "title": "Key Skills & Tools",
+        "categories": [
+            {
+                "name": "Languages",
+                "skills": ["Python", "Java", "C#", "JavaScript", "R", "SQL"]
+            },
+            {
+                "name": "Frameworks",
+                "skills": [".NET", "Spring Boot", "Django", "React", "Angular", "TensorFlow", "PyTorch"]
+            },
+            {
+                "name": "Databases",
+                "skills": ["SQL", "NoSQL", "PostgreSQL", "MongoDB", "Snowflake", "Microsoft SQL"]
+            },
+            {
+                "name": "Cloud Platforms",
+                "skills": ["AWS", "Azure", "Google Cloud"]
+            },
+            {
+                "name": "DevOps",
+                "skills": ["CI/CD", "Docker", "Kubernetes"]
+            },
+            {
+                "name": "AI & Analytics",
+                "skills": ["Machine Learning", "Power BI", "Tableau", "Big Data", "Apache Spark"]
+            },
+            {
+                "name": "Business Intelligence",
+                "skills": ["Power BI", "Tableau", "Apache Spark"]
+            },
+            {
+                "name": "Security Tools",
+                "skills": ["Firewalls", "Intrusion Detection Systems (IDS)", "Encryption", "VPN"]
+            }
+        ]
+    },
     "references": [
         {
             "name": "Chellah Silavwe",
