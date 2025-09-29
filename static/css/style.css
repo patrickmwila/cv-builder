@@ -18,6 +18,12 @@ body {
     background: var(--background);
 }
 
+/* Page break utilities */
+.page-break {
+    page-break-before: always;
+    break-before: page;
+}
+
 .profile-image {
     width: 150px;
     height: 150px;
@@ -103,21 +109,90 @@ body {
     color: var(--secondary-color);
 }
 
-.project {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
-    border-radius: 8px;
-    background: rgba(52, 152, 219, 0.05);
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.project-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
     transition: transform 0.3s ease;
 }
 
-.project:hover {
-    transform: translateX(5px);
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-content {
+    padding: 1.5rem;
 }
 
 .project-name {
+    font-size: 1.25rem;
     font-weight: bold;
     color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+
+.project-description {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.tech-tag {
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.875rem;
+}
+
+.project-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: var(--primary-color);
+}
+
+.project-link i {
+    font-size: 1.1rem;
 }
 
 .experience-item {
@@ -161,12 +236,12 @@ body {
     position: relative;
 }
 
-.achievements li::before {
+/* .achievements li::before {
     content: "→";
     position: absolute;
     left: -1.2rem;
     color: var(--secondary-color);
-}
+} */
 
 .education-item {
     margin-bottom: 1rem;
@@ -212,10 +287,36 @@ body {
     color: var(--secondary-color);
 }
 
+.portfolio-note {
+    margin-top: 1rem;
+    font-style: italic;
+    color: var(--light-text);
+    font-size: 0.9rem;
+}
+
+.portfolio-note a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.portfolio-note a:hover {
+    text-decoration: underline;
+}
+
+.compact-projects .achievements li {
+    margin-bottom: 0.75rem;
+}
+
+.compact-projects .achievements li i {
+    color: var(--secondary-color);
+    margin-right: 0.5rem;
+}
+
 .references {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1rem;
+    page-break-inside: avoid;
 }
 
 .reference {
@@ -242,13 +343,122 @@ body {
 }
 
 @media print {
-    .download-button {
-        display: none;
-    }
     body {
-        padding: 0;
+        margin: 0;
+        padding: 0.5cm;
+        max-width: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        color: black !important;
     }
-    .project, .education-item, .reference, .skill-category {
+
+    .header {
+        margin-bottom: 0.5rem;
+        padding-bottom: 0;
+    }
+
+    .name {
+        font-size: 18pt !important;
+        margin-bottom: 0.2rem;
+        line-height: 1.1 !important;
+    }
+
+    .contact {
+        margin-bottom: 0.3rem;
+        font-size: 9pt !important;
+        line-height: 1.2 !important;
+    }
+
+    .title {
+        font-size: 12pt !important;
+        margin-bottom: 0.3rem;
+        line-height: 1.1 !important;
+    }
+
+    .summary {
+        font-size: 9pt !important;
+        margin-bottom: 0.5rem;
+        line-height: 1.2 !important;
+        max-width: 100%;
+    }
+
+    .section {
+        margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+        font-size: 12pt !important;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.2rem;
+    }
+
+    .header {
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    .education-item, .experience-item, .reference {
         break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .achievements li {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    /* Ensure consistent colors in PDF */
+    .section-title, .project-link, .contact a, .portfolio-note a {
+        color: var(--secondary-color) !important;
+    }
+
+    .section-title i, .achievements li i {
+        color: var(--secondary-color) !important;
+    }
+
+    /* Adjust margins for better print layout */
+    .achievements {
+        margin: 0.5rem 0;
+        padding-left: 1.5rem;
+    }
+
+    .compact-projects {
+        margin: 1rem 0;
+    }
+
+    /* Set explicit page breaks */
+    .page-break {
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+
+    /* Hide any print-unfriendly elements */
+    .hide-on-print {
+        display: none !important;
+    }
+
+    /* Adjust font sizes for print */
+    .name {
+        font-size: 24pt !important;
+    }
+
+    .title {
+        font-size: 16pt !important;
+    }
+
+    .section-title {
+        font-size: 14pt !important;
+    }
+
+    body, p, li {
+        font-size: 11pt !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Ensure background colors print */
+    .education-item, .skill-category {
+        background-color: rgba(52, 152, 219, 0.05) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
 }

@@ -4,133 +4,176 @@
     "contact": {
         "phone": "+260-972-338-617",
         "email": "patrickmwila.org@gmail.com",
-        "twitter": "@ndinecoder",
-        "website": "https://patrickmwila.ictaz.org.zm"
+        "linkedin": "patrick-mwila-52b6b220a",
+        "website": "https://patrickmwila.org"
     },
     "title": "TECH ENTHUSIAST, RESEARCHER & TEACHER",
     "summary": "I am a technology enthusiast obsessed with automating my workflows. Currently, I work for and provide services to The Information and Communications Technology Association of Zambia (ICTAZ).",
     "projects": [
         {
-            "name": "PatrickBlogSite",
-            "description": "My modern, Flask-based portfolio and blog website designed for professional presentation and content management.",
+            "name": "My Portfolio Site",
+            "description": "My modern, Django-based (Wagtail - CMS) portfolio and blog website designed for professional presentation and content management.",
+            "image": "/static/img/projects/blog.png",
             "links": {
-                "site": "https://patrickmwila.ictaz.org.zm",
-                "source": "https://github.com/patrickmwila/PatrickBlogSite.git"
+                "live": "https://patrickmwila.org",
+                "github": "https://github.com/patrickmwila/ndineBlogger.git"
             }
         },
         {
-            "name": "ICTAZ Registration GUI Debugger",
-            "description": "A script that automates the process of debugging registration errors when a client attempts to submit and pay from the Legacy ICTAZ membership portal (https//membership.ictaz.org.zm).",
+            "name": "ICTAZ / SZI Portal",
+            "description": "A portal that collects KYC's in readiness to onboard members onto the New ICTAZ Membership System.",
+            "image": "/static/img/projects/ictaz_szi.png",
             "links": {
-                "app": "https://clearerrors.ictaz.org.zm"
+                "live": "https://szi.ictaz.org.zm"
             }
         },
         {
-            "name": "Lusaka Internet Meetup Page",
-            "description": "Designed and Configured the 2024 Lusaka Internet Meetup Page for Bloggers of Zambia, using Bakery Page Builder.",
+            "name": "ICTAZ SmartHR",
+            "description": "HR system designed to streamline overtime tracking and leave management for employees.",
+            "image": "/static/img/projects/smartHR.png",
             "links": {
-                "page": "https://bloggersofzambia.org/lusaka-internet-meet-up"
+                "live": "https://smarthr.ictaz.org.zm"
+            }
+        },
+        {
+            "name": "Bloggers of Zambia - Event Management System",
+            "description": "Event management system built with Django for managing events.",
+            "image": "/static/img/projects/bems.png",
+            "links": {
+                "live": "https://bloggersmeetups.org"
+            }
+        },
+        {
+            "name": "GWZ Website & Membership Portal",
+            "description": "A dynamic website for Graduate Women Zambia, built with Django to empower women through education, advocacy, and professional development.",
+            "image": "/static/img/projects/gwz.png",
+            "links": {
+                "live": "https://www.graduatewomenzambia.org"
             }
         },
         {
             "name": "ndineBudgetor",
             "description": "A personal finance tracking web application built with Flask and Bootstrap.",
+            "image": "/static/img/projects/ndinebudgetor.png",
             "links": {
-                "app": "https://ndinebudgetor.ictaz.org.zm",
-                "source": "https://github.com/patrickmwila/ndineBudgetor.git"
+                "live": "https://ndinebudgetor.ictaz.org.zm",
+                "github": "https://github.com/patrickmwila/ndinebudgetor.git"
             }
         }
     ],
+  
     "experience": [
         {
-            "title": "Acting ICT Innovations & Administrator",
+           "title": "ICT Innovations & Administrator",
             "company": "ICT Association of Zambia",
-            "period": "October 2024 - Present",
-            "description": "In this role, I lead efforts to coordinate IT infrastructure, implement solutions tailored to organizational needs, and provide consultancy on technological tools that enhance the efficiency of end-to-end operations and events."
+            "period": "May 2025 - Present",
+            "description": "Currently working in this role, with a mandate to deliver impactful, innovative, and efficient ICT solutions."
+        },
+        {
+           "title": "Acting ICT Innovations & Administrator",
+            "company": "ICT Association of Zambia",
+            "period": "October 2024 - April 2025",
+            "description": "In this role, I lead efforts to coordinate IT infrastructure, implement tailored solutions, and provide consultancy on technological tools that enhance the efficiency of operations and events. My responsibilities span across system development, cybersecurity, and IT strategy, ensuring innovation and efficiency in every project.",
+            "achievements": [
+                "Led the development, deployment, and launch of the new ICTAZ membership system.",
+                "Overseeing the development and deployment of the ICTAZ Event Management System.",
+                "Facilitated the procurement and maintenance of Linux & Windows Virtual Private Servers.",
+                "Led the configuration and deployment of the ICTAZ ERP - Dynamics 365 Business Central on Windows Server 2019.",
+                "Configured and ensured the renewal of SSL certificates for all servers, maintaining the security and integrity of information at all times.",
+                "Contributed to the drafting of the ICTAZ 2025 - 2028 Strategic Plan, leading the ICT & Innovations department objectives.",
+                "Set up and configured the 2024 ICTAZ Gala Dinner & Awards nomination and voting platforms.",
+                "Demonstrated strong communication skills in explaining the security and integrity of the ICTAZ 2024 Gala Dinner & Awards nomination and voting platforms.️",
+                "Designed, developed, and deployed the ICTAZ Smart Zambia Portal, a critical system for collecting and validating KYCs for public service workers affected by deductions as per agreements.",
+                "Designed, developed, and deployed the ICTAZ SmartHR Overtime and Leave Management System, streamlining overtime tracking and leave management for employees."
+            ] 
         },
         {
             "title": "Management Trainee",
             "company": "ICT Association of Zambia",
             "period": "February 2024 - October 2024",
+            "description": "In this role, I played a key part in system development, process automation, and IT infrastructure management. I worked on enhancing internal operations through technology-driven solutions, improving efficiency and security.",
             "achievements": [
                 "Set up and configured the first Electronic Voting System used during the ICTAZ April 2024 AGM in Livingstone.",
-                "Designed and implemented the first back-office web application (ICTAZ Registration GUI Debugger).",
-                "Collaborated on the design of the Software Requirements and Specification Document for the ICTAZ Event Management System."
+                "Developed a back-office web application (ICTAZ Registration GUI Debugger) to automate registration queries, reducing turnaround time and increasing revenue.",
+                "Demonstrated advanced debugging techniques by utilizing custom Linux scripts to debug code and update ICTAZ certificate signatures, ensuring data accuracy after prolonged use of outdated information.",
+                "Generated high-quality membership reports despite the absence of documentation in the old membership system by leveraging advanced data cleaning techniques.",
+                "Collaborated on the design of the Software Requirements and Specification Document for the ICTAZ Event Management System, contributing to the creation of UML diagrams that outlined key functionalities.️",
+                "Successfully updated and maintained the ICTAZ website, demonstrating expertise in content management systems (CMS).",
+                "Managed and configured ICTAZ Microsoft 365 accounts for staff across all departments, ensuring seamless access and security."
             ]
         },
         {
             "title": "Intern",
             "company": "ICT Association of Zambia",
             "period": "January 2024 - February 2024",
+            "description": "In this role, I was exposed to office desk work, from making coffee for my bosses, managing frustrated members, to doing all the manual work I was given—which I eventually automated, because automation is what I do best!",
             "achievements": [
-                "Learned and implemented fundamental concepts of customer service.",
-                "Automated error resolution processes during customer registration.",
-                "Demonstrated Linux server troubleshooting expertise."
+                "Learned and implemented fundamental concepts of customer service, focusing on user-centered delivery.",
+                "Attended to member queries on a daily basis, developing skills in stress management and effective customer service.",
+                "Automated error resolution processes during customer registration by writing custom SQL scripts, reducing workload and improving efficiency.",
+                "Demonstrated Linux server troubleshooting expertise by joining the team during a server downtime. I collaborated with Zamtel's on-site server infrastructure team to install Ubuntu 18.04, update configurations, and restore the ICTAZ Membership System."
             ]
         },
         {
             "title": "Student Teacher",
             "company": "Northmead Secondary School",
             "period": "February 2024 - April 2024",
+            "description": "As a student teacher, I took on the responsibility of delivering quality education in Computer Studies and Mathematics, ensuring students grasped both theoretical and practical concepts effectively.",
             "achievements": [
-                "Taught computer studies and mathematics.",
-                "Created schemes of work, records of work, and lesson plans.",
-                "Assessed student performance.",
-                "Managed school activities."
+                "Taught Computer Studies and Mathematics with a focus on interactive learning.",
+                "Created schemes of work, records of work, and lesson plans to ensure structured lessons.",
+                "Assessed student performance and provided necessary guidance.",
+                "Managed school activities, contributing to a well-organized learning environment."
             ]
         },
         {
             "title": "Awarded Paid Student Portal Developer",
-            "company": "The University Of Zambia (UNZA)",
+            "company": "The University of Zambia (UNZA)",
             "period": "July 2023 - October 2023",
-            "description": "Worked closely with a masters student to investigate the feasibility of designing and implementing a national scholarly research portal."
+            "description": "Worked closely with a master's student to investigate the feasibility of designing and implementing a national scholarly research portal. My role involved technical research, system analysis, and prototype development to assess viability."
         }
     ],
     "education": [
         {
+            "institution": "Currently Student @ The University of Zambia",
+            "degree": "Postgraduate Diploma-NS",
+            "major": "Computer Science",
+            "period": "2025 - Present"
+        },
+        {
             "institution": "The University of Zambia",
             "degree": "Bachelor of Information and Communication Technologies in Education (B.ICTs.Ed)",
-            "major": "ICTs with Mathematics"
+            "major": "ICTs with Mathematics",
+            "period": "2020 - 2024"
         },
         {
             "institution": "Mpongwe Boarding Secondary School",
-            "degree": "Grade 12 Certificate"
+            "degree": "Grade 12 Certificate",
+            "period": "2015 - 2017"
         }
     ],
     "skills": {
-        "title": "Key Skills & Tools",
+        "title": "KEY SKILL & TOOLS",
         "categories": [
             {
                 "name": "Languages",
-                "skills": ["Python", "Java", "C#", "JavaScript", "R", "SQL"]
+                "skills": ["Python - ⭐⭐⭐⭐", "Java - ⭐⭐⭐", "JavaScript - ⭐⭐⭐", "SQL - ⭐⭐⭐⭐"]
             },
             {
-                "name": "Frameworks",
-                "skills": [".NET", "Spring Boot", "Django", "React", "Angular", "TensorFlow", "PyTorch"]
+                "name": "Frameworks & Systems",
+                "skills": ["Linux - ⭐⭐⭐⭐⭐","Django - ⭐⭐⭐⭐", "Flask - ⭐⭐⭐⭐","Express.js - ⭐⭐⭐", "Bootstrap - ⭐⭐⭐"]
             },
             {
                 "name": "Databases",
-                "skills": ["SQL", "NoSQL", "PostgreSQL", "MongoDB", "Snowflake", "Microsoft SQL"]
-            },
-            {
-                "name": "Cloud Platforms",
-                "skills": ["AWS", "Azure", "Google Cloud"]
-            },
-            {
-                "name": "DevOps",
-                "skills": ["CI/CD", "Docker", "Kubernetes"]
-            },
-            {
-                "name": "AI & Analytics",
-                "skills": ["Machine Learning", "Power BI", "Tableau", "Big Data", "Apache Spark"]
+                "skills": ["MySQL - ⭐⭐⭐⭐", "MongoDB - ⭐⭐⭐", "Elasticsearch - ⭐⭐"]
             },
             {
                 "name": "Business Intelligence",
-                "skills": ["Power BI", "Tableau", "Apache Spark"]
+                "skills": ["Python - ⭐⭐⭐⭐", "Pandas - ⭐⭐⭐", "Numpy - ⭐⭐⭐", "Matplotlib - ⭐⭐⭐"]
             },
             {
-                "name": "Security Tools",
-                "skills": ["Firewalls", "Intrusion Detection Systems (IDS)", "Encryption", "VPN"]
+                "name": "Artifical Intelligence",
+                "skills": ["ChatGPT - ⭐⭐⭐⭐", "Windsurf - ⭐⭐⭐⭐"]
             }
         ]
     },
@@ -142,16 +185,28 @@
             "email": "Chella.Silavwe@ictaz.org.zm"
         },
         {
-            "name": "Eltone Makaliki",
-            "title": "ICT and Project Management Professional @ NAPSA",
-            "phone": "+260 966 157 164",
-            "email": "eltonemakaliki@gmail.com"
+            "name": "Clement Sinyangwe, PhD",
+            "title": "Head ICT - Chalimbana University & President @ ICTAZ",
+            "phone": "+260 976 126 775",
+            "email": "clementsinyangwe1@gmail.com"
         },
         {
             "name": "Lighton Phiri, PhD",
             "title": "Lecturer @ UNZA - Department of Library & Information Science",
             "phone": "+260 961 352 662",
             "email": "lighton.phiri@unza.zm"
+        },
+        {
+            "name": "Richard Mulonga",
+            "title": "CEO @ Bloggers of Zambia",
+            "phone": "+260 977 887 328",
+            "email": "rm@bloggersofzambia.org"
+        },
+        {
+            "name": "Dr. Annie Mubanga",
+            "title": "President @ Graduate Women Zambia",
+            "phone": "+260 977 599 578",
+            "email": "mubanga.am@gmail.com"
         }
     ]
 }
